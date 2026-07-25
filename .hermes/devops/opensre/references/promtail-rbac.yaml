@@ -1,0 +1,24 @@
+# Promtail RBAC — allows Kubernetes service discovery to list/watch pods
+# Apply: kubectl apply -f promtail-rbac.yaml
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: promtail-cluster-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "nodes"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: promtail-cluster-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: promtail-cluster-role
+subjects:
+  - kind: ServiceAccount
+    name: default
+    namespace: opensre

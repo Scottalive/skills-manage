@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-rules
+  namespace: opensre
+data:
+  pulsar.rules.yml: |
+    groups:
+      - name: pulsar
+        rules:
+          - alert: PulsarBacklogHigh
+            expr: pulsar_broker_msg_backlog > 100
+            for: 2m
+            labels:
+              severity: warning
+              service: pulsar
+            annotations:
+              summary: "Pulsar 消息积压告警"
+              description: "消息积压量 {{ $value }}，超过阈值 100"
+          - alert: PulsarNoConsumer
+            expr: pulsar_broker_consumer_count == 0
+            for: 2m
+            labels:
+              severity: critical
+              service: pulsar
+            annotations:
+              summary: "Pulsar 无消费者"
+              description: "当前活跃消费者数为 0"
+          - alert: PulsarRateDropped
+            expr: rate(pulsar_broker_rate_in[5m]) == 0
+            for: 5m
+            labels:
+              severity: warning
+              service: pulsar
+            annotations:
+              summary: "Pulsar 消息流入中断"
+              description: "最近 5 分钟消息速率为 0"

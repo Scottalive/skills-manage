@@ -1,0 +1,16 @@
+{
+  "title": "Pulsar broker consumer count dropped",
+  "severity": "critical",
+  "service": "pulsar",
+  "environment": "testing",
+  "source": "prometheus",
+  "metrics": {
+    "pulsar_broker_consumer_count": 0,
+    "pulsar_broker_msg_backlog": "increasing"
+  },
+  "timeframe": "last 10 minutes",
+  "description": "Pulsar standalone broker lost consumers. Backlog growing. Check consumer health.",
+  "links": {
+    "dashboard": "http://grafana-service:3000/explore"
+  }
+}

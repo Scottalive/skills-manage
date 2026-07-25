@@ -1,0 +1,21 @@
+# OFFLINE Dockerfile — use when base image IS cached but apt-get/network is unavailable.
+# 1. Build OpenSRE venv on a machine WITH internet: "uv sync --frozen" then tar it
+# 2. Copy opensre-venv.tar.gz next to this Dockerfile
+# 3. "docker build --network host -f Dockerfile.opensre.offline -t opensre:local ."
+
+FROM python:3.13-bookworm
+
+# Pre-built venv with all dependencies (built separately on an internet-connected machine)
+COPY opensre-venv.tar.gz /tmp/
+RUN tar xzf /tmp/opensre-venv.tar.gz -C / && rm /tmp/opensre-venv.tar.gz
+
+# Application code
+WORKDIR /app
+COPY app/ ./app/
+COPY tests/ ./tests/
+COPY pyproject.toml uv.lock ./
+
+# The venv already has all deps; just link it
+ENV PATH="/app/.venv/bin:$PATH"
+
+CMD ["uv", "run", "opensre"]

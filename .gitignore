@@ -1,0 +1,19 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 敏感配置（不要提交 API key、token 等）
+.env
+*.env.*
+**/credentials*
+**/secrets*
+
+# 缓存
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+.venv/
