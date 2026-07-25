@@ -1,7 +1,10 @@
-# Skills-Manage Repo
+<!-- CODEGRAPH_START -->
+## CodeGraph
 
-本仓库统一管理各类 AI 智能体的 skill 文件。
+In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
 
-- `.hermes/skills/` — Hermes Agent 的完整 skill 目录（按分类子目录组织）
-- 其他 `.*` 目录留空，供各智能体按需填充
-- 不要提交 API key / token / 敏感信息
+- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
+- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
+
+If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
+<!-- CODEGRAPH_END -->

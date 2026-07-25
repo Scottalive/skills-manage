@@ -1,0 +1,1 @@
+prefix_rule(pattern=["/bin/zsh", "-lc", "cd ~/plugins && git clone https://github.com/zhongerxin/cowart.git 2>&1"], decision="allow")

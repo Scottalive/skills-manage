@@ -1,0 +1,51 @@
+{
+  "recentProjects": [
+    "/Users/smitheric/ZCodeProject"
+  ],
+  "locale": "zh-CN",
+  "localePreference": "zh-CN",
+  "terminalInheritSystemProfile": true,
+  "taskAutoArchiveEnabled": false,
+  "taskAutoArchiveOlderThanDays": 7,
+  "closeToTrayOnWindows": true,
+  "closeToTrayOnWindowsMigrationInitialized": true,
+  "desktopChromiumHardwareAccelerationEnabled": true,
+  "messageStreamShowReasoning": false,
+  "messageStreamShowTodos": false,
+  "zcodeInteractionBehavior": "queue",
+  "optimizeAgentExperienceEnabled": false,
+  "optimizeAgentExperienceMigrationInitialized": true,
+  "enabledBuiltinAgentCliProviders": [
+    "glm"
+  ],
+  "modelProviderFamilyModes": {
+    "bigmodel": "oauth"
+  },
+  "modelProviderFamilySelectedKeys": {
+    "zai": "coding-plan:builtin:zai-coding-plan",
+    "bigmodel": "coding-plan:builtin:bigmodel-coding-plan"
+  },
+  "providerFamilyDomain": "bigmodel",
+  "providerFamilyDomainUpdatedAt": 1782978175883,
+  "providerFamilyDomainMigrated": true,
+  "repoSnapshotIndexingEnabled": true,
+  "repoSnapshotIndexingUserConfigured": true,
+  "instantGrepIndexingEnabled": true,
+  "lastWorkspaceSession": [
+    {
+      "kind": "local",
+      "workspacePath": "/Users/smitheric/ZCodeProject",
+      "workspacePurpose": "project"
+    },
+    {
+      "kind": "local",
+      "workspacePath": "/Users/smitheric/.zcode/workspace/default",
+      "workspacePurpose": "conversation"
+    }
+  ],
+  "lastActiveTabIndex": 0,
+  "receivePreviewUpdates": false,
+  "autoDownloadAndInstallUpdates": false,
+  "skippedElectronUpdateVersions": {},
+  "settingsSyncFirstRunPromptHandled": true
+}
